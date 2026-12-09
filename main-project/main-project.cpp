@@ -30,7 +30,8 @@ int main()
 
     cout << "Лабораторная работа №8. GIT" << endl;
     cout << "Вариант №2. Программа конференции" << endl;
-    cout << "Автор: Бровка Никита" << endl << endl;
+    cout << "Автор: Бровка Никита" << endl;
+    cout << "Группа 26Пинж" << endl << endl;
 
     conference_report* reports[MAX_FILE_ROWS_COUNT];
     int size = 0;
