@@ -2,6 +2,7 @@
 #include <windows.h>
 #include "conference_program.h"
 #include "file_reader.h"
+#include "filter.h"
 
 using namespace std;
 
@@ -46,6 +47,46 @@ int main()
     for (int i = 0; i < size; i++)
     {
         output(reports[i]);
+    }
+    cout << endl;
+
+    cout << "Выберите действие:" << endl;
+    cout << "1 - Вывести все доклады Иванова Ивана Ивановича" << endl;
+    cout << "2 - Вывести все доклады длительностью больше 15 минут" << endl;
+    cout << "Ваш выбор: ";
+
+    int choice;
+    cin >> choice;
+    cout << endl;
+
+    if (choice == 1 || choice == 2)
+    {
+        bool (*check_func)(conference_report*) = NULL;
+
+        if (choice == 1)
+        {
+            check_func = check_by_author;
+            cout << "***** Доклады Иванова Ивана Ивановича *****" << endl << endl;
+        }
+        else
+        {
+            check_func = check_by_duration;
+            cout << "***** Доклады длительностью больше 15 минут *****" << endl << endl;
+        }
+
+        int filtered_size = 0;
+        conference_report** filtered = filter(reports, size, check_func, filtered_size);
+
+        for (int i = 0; i < filtered_size; i++)
+        {
+            output(filtered[i]);
+        }
+
+        delete[] filtered;
+    }
+    else
+    {
+        cout << "Неверный пункт меню!" << endl;
     }
 
     for (int i = 0; i < size; i++)
